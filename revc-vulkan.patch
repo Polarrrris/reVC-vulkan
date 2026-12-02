@@ -1,7 +1,7 @@
 From 3d5076cbe123431f7ee83c7e3844644d8f9c67b2 Mon Sep 17 00:00:00 2001
 From: Polarrrris <290598624+Polarrrris@users.noreply.github.com>
 Date: Wed, 2 Dec 2026 21:24:01 +0800
-Subject: [PATCH] reVC: build with the librw Vulkan backend
+Subject: [PATCH 1/2] reVC: build with the librw Vulkan backend
  (Polarrrris/librw-vulkan)
 
 Extend RW_OPENGL guards in postfx/custompipes to RW_VULKAN and use
@@ -178,6 +178,35 @@ index 81c9426c..d758fc9a 160000
 @@ -1 +1 @@
 -Subproject commit 81c9426cdde73717b04ae4dfc0f6c255f74a3a8a
 +Subproject commit d758fc9a655347cb44ebdcf748d367f8e29f4e57
+-- 
+2.56.1
+
+
+From d0cee5c17f9780a3472dab76cc5e215999991cf6 Mon Sep 17 00:00:00 2001
+From: Polarrrris <290598624+Polarrrris@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 21:55:46 +0800
+Subject: [PATCH 2/2] sdl2: exit with an error when the renderer can't start
+
+So a launcher can tell a failed start (e.g. no Vulkan driver) from a normal quit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/skel/sdl2/sdl2.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/skel/sdl2/sdl2.cpp b/src/skel/sdl2/sdl2.cpp
+index 920dbf9a..ac724b63 100644
+--- a/src/skel/sdl2/sdl2.cpp
++++ b/src/skel/sdl2/sdl2.cpp
+@@ -1340,7 +1340,7 @@ main(int argc, char *argv[])
+ 	{
+ 		RsEventHandler(rsTERMINATE, nil);
+ 
+-		return 0;
++		return 1;
+ 	}
+ 
+ 	psPostRWinit();
 -- 
 2.56.1
 

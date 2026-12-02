@@ -13,7 +13,7 @@
             "Polarrrris"
         ],
         "desc": "Welcome to the 1980s. From the decade of big hair, excess, and pastel suits comes a story of one man's rise to the top of the criminal pile as Grand Theft Auto returns.",
-        "inst": "Copy all files from the original game to roms/ports/gtavc. The game requires assets from the classic version released in 2002 (not the Definitive Edition, 2021). Versions from Steam and Rockstar Store are confirmed to work fine.\n\nIf needed, readjust analog sticks sensitivity by changing LeftStickSens/RightStickSens values in reVC.ini.\n\nThis build renders with Vulkan (librw-vulkan) and needs a Vulkan driver with VK_KHR_display (tested on R36S, Mali-G31, dArkOS). It runs at 60 fps with vsync; set FrameLimiter=1 in reVC.ini for 30 fps.",
+        "inst": "Copy all files from the original game to roms/ports/gtavc. The game requires assets from the classic version released in 2003 (not the Definitive Edition, 2021). Versions from Steam and Rockstar Store are confirmed to work fine.\n\nIf needed, readjust analog sticks sensitivity by changing LeftStickSens/RightStickSens values in reVC.ini.\n\nOn devices with a Vulkan driver the game runs with a Vulkan renderer; otherwise it falls back to OpenGL ES.",
         "genres": [
             "action"
         ],
@@ -28,7 +28,6 @@
         "reqs": [],
         "arch": [
             "aarch64"
-        ],
-        "min_glibc": "2.38"
+        ]
     }
 }

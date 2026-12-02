@@ -2,9 +2,9 @@
 
 reVC (GTA: Vice City, from [nosro1/re3](https://github.com/nosro1/re3) branch `miami-sdl2`) built with the
 librw Vulkan backend from [librw-vulkan](https://github.com/Polarrrris/librw-vulkan), packaged as a
-PortMaster port for handhelds with a Vulkan driver (tested on R36S, Mali-G31, dArkOS).
+PortMaster port. Tested on the R36S (Mali-G31, dArkOS).
 
-No game data is included. You need the files of the classic PC version (2003, not the Definitive Edition).
+No game data is included. You need the files of the classic PC version (2003, not the Definitive Edition, 2021).
 
 ## Install
 
@@ -16,12 +16,17 @@ The package is the official PortMaster port
 ([PortMaster-MV-New `ports/gtavc`](https://github.com/PortsMaster-MV/PortMaster-MV-New/tree/main/ports/gtavc))
 with these changes:
 
-- `gtavc/reVC` is the Vulkan build (needs VK_KHR_display and glibc 2.38 or newer).
-- `gtavc/reVC.ini` uses `VSync=1` and `FrameLimiter=0`: 60 fps locked to the panel. Set `FrameLimiter=1` for 30 fps.
-- `port.json` and `gtavc.md` describe the Vulkan build.
+- `gtavc/reVC_vk` is the Vulkan build. The official `reVC` (OpenGL ES) and `reVC_gl` (desktop GL) stay.
+- The launcher runs `reVC_vk` and paces it with vsync (60 fps) instead of the 30 fps limiter. If `reVC_vk`
+  can't start (no Vulkan driver, or glibc older than 2.38), it falls back to `reVC`. Devices with desktop GL
+  use `reVC_gl`, as before.
+- `gtavc/licenses/` holds the licenses of the libraries built into `reVC_vk`.
 
 The first launch builds the Vulkan pipeline and texture caches in `gtavc/vkcache`, so the first minutes
 stutter more.
+
+`port/` has the port's files in the PortMaster repository layout. The game binaries and `reVC-data` are only
+in the release zip.
 
 ## Build from source
 
@@ -43,5 +48,6 @@ The flags `-fno-strict-aliasing -fwrapv -fno-delete-null-pointer-checks` are nee
 compilers, or the game scripts break. For aarch64, cross-compile with a toolchain file and a Debian 13
 sysroot (SDL2, Vulkan, OpenAL, mpg123).
 
-`revc-vulkan.patch` points the `vendor/librw` submodule at librw-vulkan and enables the Neo pipelines,
-post effects and screen droplets on the Vulkan backend.
+`revc-vulkan.patch` (two commits) points the `vendor/librw` submodule at librw-vulkan and enables the Neo pipelines,
+post effects and screen droplets on the Vulkan backend. It also makes reVC exit with an error when the
+renderer can't start, so the launcher can fall back.
