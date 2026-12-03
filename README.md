@@ -48,6 +48,6 @@ The flags `-fno-strict-aliasing -fwrapv -fno-delete-null-pointer-checks` are nee
 compilers, or the game scripts break. For aarch64, cross-compile with a toolchain file and a Debian 13
 sysroot (SDL2, Vulkan, OpenAL, mpg123).
 
-`revc-vulkan.patch` (two commits) points the `vendor/librw` submodule at librw-vulkan and enables the Neo pipelines,
+`revc-vulkan.patch` (three commits) points the `vendor/librw` submodule at librw-vulkan and enables the Neo pipelines,
 post effects and screen droplets on the Vulkan backend. It also makes reVC exit with an error when the
 renderer can't start, so the launcher can fall back.
