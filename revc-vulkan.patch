@@ -222,12 +222,12 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/vendor/librw b/vendor/librw
-index d758fc9a..45afec7c 160000
+index d758fc9a..e204d554 160000
 --- a/vendor/librw
 +++ b/vendor/librw
 @@ -1 +1 @@
 -Subproject commit d758fc9a655347cb44ebdcf748d367f8e29f4e57
-+Subproject commit 45afec7cd97b8f29ea297a6b36e63dd7d3e48b51
++Subproject commit e204d554c62256882c4d1a046bd3f53883182924
 -- 
 2.56.1
 
